@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar aluno</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="painel">
+            <h1>Editar aluno</h1>
+            <form method="POST" class="grade">
+                <label>Nome completo<input name="nome" required value="{{ aluno.nome }}"></label>
+                <label>CPF<input name="cpf" required value="{{ aluno.cpf }}"></label>
+                <label>E-mail<input name="email" type="email" required value="{{ aluno.email }}"></label>
+                <label>Telefone<input name="telefone" required value="{{ aluno.telefone }}"></label>
+                <label>Curso<input name="curso" required value="{{ aluno.curso }}"></label>
+                <label>Período<input name="periodo" required value="{{ aluno.periodo }}"></label>
+                <button type="submit">Salvar alterações</button>
+                <a class="voltar" href="{{ url_for('inicio') }}">Voltar</a>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

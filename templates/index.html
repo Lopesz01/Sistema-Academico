@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Acadêmico - Cadastro de Alunos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Sistema Acadêmico</h1>
+        <p class="subtitulo">Cadastro e gerenciamento de alunos</p>
+
+        {% with mensagens = get_flashed_messages() %}
+          {% if mensagens %}
+            {% for mensagem in mensagens %}<div class="mensagem">{{ mensagem }}</div>{% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <section class="painel">
+            <h2>Cadastrar aluno</h2>
+            <form action="{{ url_for('adicionar') }}" method="POST" class="grade">
+                <label>Nome completo<input name="nome" required placeholder="Digite o nome"></label>
+                <label>CPF<input name="cpf" required placeholder="000.000.000-00"></label>
+                <label>E-mail<input name="email" type="email" required placeholder="aluno@email.com"></label>
+                <label>Telefone<input name="telefone" required placeholder="(34) 99999-9999"></label>
+                <label>Curso<input name="curso" required placeholder="Ex.: Análise e Desenvolvimento de Sistemas"></label>
+                <label>Período<input name="periodo" required placeholder="Ex.: 3º período"></label>
+                <button type="submit">Cadastrar aluno</button>
+            </form>
+        </section>
+
+        <section class="painel">
+            <h2>Alunos cadastrados</h2>
+            {% if alunos %}
+            <div class="tabela">
+                <table>
+                    <thead><tr><th>Nome</th><th>CPF</th><th>E-mail</th><th>Telefone</th><th>Curso</th><th>Período</th><th>Ações</th></tr></thead>
+                    <tbody>
+                    {% for aluno in alunos %}
+                    <tr>
+                        <td>{{ aluno.nome }}</td><td>{{ aluno.cpf }}</td><td>{{ aluno.email }}</td>
+                        <td>{{ aluno.telefone }}</td><td>{{ aluno.curso }}</td><td>{{ aluno.periodo }}</td>
+                        <td class="acoes">
+                            <a class="editar" href="{{ url_for('editar', id=aluno.id) }}">Editar</a>
+                            <form action="{{ url_for('excluir', id=aluno.id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este aluno?')">
+                                <button class="excluir" type="submit">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p>Nenhum aluno cadastrado ainda.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
